@@ -1,0 +1,14 @@
+# Mixkit's license doesn't cover redistributing its files on their own; audio/fetch_audio.sh downloads them.
+audio/cand/
+audio/sfx/mixkit/
+audio/music_cut_raw.npy
+audio/*.wav
+audio/*.png
+# built or downloaded
+film/node_modules/
+film/assets/
+film/out/
+film/.chrome-profile/
+film/tools/export_assets
+film/package-lock.json
+__pycache__/

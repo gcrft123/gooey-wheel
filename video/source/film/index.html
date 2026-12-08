@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>film</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+<canvas id="c"></canvas>
+<script src="engine.js"></script><script src="lib.js"></script><script src="scene.js"></script>
+<script>
+window.setup = async (W, H) => {
+  window.MANIFEST = await (await fetch('assets/manifest.json')).json();
+  const eng = window.eng = new Engine(document.getElementById('c'), W, H);
+  const jobs = [];
+  for (const [name, s] of Object.entries(MANIFEST.symbols)) jobs.push(eng.loadImage('sym_'+name.replace(/\./g,'_'), 'assets/'+s.file));
+  for (const [id, t] of Object.entries(MANIFEST.texts)) jobs.push(eng.loadImage('txt_'+id, 'assets/'+t.file));
+  await Promise.all(jobs);
+  makeTextures(eng);
+  return eng.info;
+};
+window.still = async (t, opts) => { eng.render(scene, t, opts); const blob = await new Promise(r => eng.canvas.toBlob(r, 'image/png')); await fetch('/still?t='+t.toFixed(4), { method: 'POST', body: blob }); };
+window.frames = async (from, to, fps, opts) => {
+  const n0 = Math.round(from*fps), n1 = Math.round(to*fps);
+  for (let i = n0; i < n1; i++) {
+    eng.render(scene, i/fps, { ...opts, fps, flip: true });
+    await fetch('/frame?i='+i, { method: 'POST', body: eng.pixels() });
+  }
+};
+</script>

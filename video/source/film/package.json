@@ -1,0 +1,7 @@
+{
+  "name": "gooey-film",
+  "private": true,
+  "dependencies": {
+    "puppeteer-core": "^25.19.0"
+  }
+}
