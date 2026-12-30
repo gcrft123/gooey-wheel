@@ -18,7 +18,7 @@ Gooey Wheel is a macOS menu bar app, written in Swift with AppKit and Metal, tha
 Assume a person is using this Mac while you work, with the mouse the app reads. Everything below follows from that.
 
 - Don't post global input. No synthetic `CGEvent` mouse moves, clicks, or key presses, and never a synthetic Esc. It takes over the user's pointer and keyboard. The demos and self-test drive their own windows with in-process events; use those.
-- Don't quit, replace, or rebuild over the user's running `build/Gooey Wheel.app` to test. Run a separate copy from the build folder with `--store <scratch path>/wheel.json --no-mouse`.
+- Don't quit or replace the user's running `/Applications/Gooey Wheel.app` to test. Run a separate copy from the build folder with `--store <scratch path>/wheel.json --no-mouse`.
 - Keep anything you show on screen small and out of the way. Prefer off-screen captures (`--demo-capture`), which show nothing and work with the screen locked. The on-screen demo stage sits in the bottom-right corner for this reason.
 
 ## Mouse hardware
